@@ -1,0 +1,9 @@
+/runtime/
+/tools/
+/JCDtoSTL/草稿/
+*.exe
+*.dpapi
+*.jcd
+*.stl
+*.log
+.updates/
