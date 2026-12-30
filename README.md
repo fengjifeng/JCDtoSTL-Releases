@@ -1,5 +1,7 @@
 # JCDtoSTL · 珠宝模型转换与树脂切片
 
+**简体中文** · **[English guide](#english-guide)** · [Download for Windows x64](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.1/JCDtoSTL-4.2.5.1-Setup-x64.exe)
+
 将 JewelCAD 的 JCD 款式转成 STL，检查布尔结果，再把一件或多件模型送入 Encrust 排版、加支撑和切片。已有 STL 也可以直接导入。Windows x64 免费使用，无需内测码。
 
 **[下载 4.2.5.1 安装包](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.1/JCDtoSTL-4.2.5.1-Setup-x64.exe)** · [最新版本](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/latest) · [提交 Bug](https://github.com/fengjifeng/JCDtoSTL-Releases/issues/new?template=bug.yml) · [Encrust 原作者 Vladimir](https://github.com/vvvlladimir) · [切片软件原项目](https://github.com/vvvlladimir/Encrust)
@@ -38,3 +40,44 @@
 - [JCDtoSTL 4.2.5.1 客户端源码与构建说明](JCDtoSTL/) 由泽弘珠宝提供，包括模型处理、预览、工作台接入、更新客户端和安装程序。
 - 感谢 [Vladimir](https://github.com/vvvlladimir) 开发的 [Encrust](https://github.com/vvvlladimir/Encrust)。JCDtoSTL 将 STL 交给独立的 Encrust 程序处理，并把工作台窗口嵌入主界面。随附的 0.12.0 中文修改版调整了简体中文与字体、数值输入、支撑高度和打印连接等功能。
 - [下载 Encrust 0.12.0 中文修改版对应源码和构建说明](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.1/Encrust-0.12.0-zh-source.zip)。该组件沿用 AGPL-3.0-only，原作者版权和许可说明保留在压缩包内。
+
+---
+
+## English guide
+
+JCDtoSTL converts JewelCAD designs into STL files for resin printing. Preview the results of Boolean operations, export the mesh, or send several pieces to Encrust for layout, support generation and slicing. You can also open existing STL files directly.
+
+**[Download 4.2.5.1 for Windows x64](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.1/JCDtoSTL-4.2.5.1-Setup-x64.exe)** · [Latest release](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/latest) · [Report a bug](https://github.com/fengjifeng/JCDtoSTL-Releases/issues/new?template=bug.yml) · [中文版](#第一次使用)
+
+Free to use. No beta code required.
+
+### Install and convert your first model
+
+1. Run the installer ending in `Setup-x64.exe`. Choose an empty folder on a local fixed drive other than C. Use a short path with English letters and numbers, such as `D:\JCD4251`. Launch `JCDtoSTL.exe` from that folder.
+2. **For JCD files**, use the Boolean panel on the right to select your installed JewelCAD executable (选择程序 or 更改路径). **For STL files**, skip this step.
+3. Click **Add files** (添加文件) or **Folder** (文件夹). Select a model on the left and wait for the preview. Drag with the left mouse button to rotate or the right button to pan. Scroll to zoom and double-click to reset the view.
+4. Check the XYZ dimensions and mesh warnings below the preview. Zoom in on the ring’s inner diameter, stone seats, engraving and small holes. If you see 需要复核 (review required) or 部分布尔 (partial Boolean result), compare the preview with the original design. A mesh can have zero open or non-manifold edges and still be missing a design detail.
+5. To save an STL, choose the output folder at the bottom, click **Export STL** (导出 STL), then **Open folder** (打开目录).
+
+### Slice several pieces together
+
+In the model list, hold **Ctrl** to select individual pieces or **Shift** to select a range. Choose imported STL files or JCD designs that have finished Boolean processing. Click **Encrust workbench** (Encrust 工作台) to open them together.
+
+Select your printer and resin profile, arrange the pieces, check the lift height above the build plate and generate supports. If Encrust flags a damaged mesh, inspect and repair it, then check the dimensions and fine details again. After slicing, review the layers for unsupported islands and delicate features. Save the sliced file or send it over the local network to a supported printer.
+
+### Report a bug
+
+- **[Open a public GitHub issue](https://github.com/fengjifeng/JCDtoSTL-Releases/issues/new?template=bug.yml)** to track replies. Include your app and Windows versions, steps to reproduce, the actual result and what you expected. For geometry problems, compare screenshots taken from the same angle and mark the affected area. Remove customer details and keep original models, raw logs and contact information private.
+- **Send a diagnostic log** using 提交日志 at the top of the app. Review the text, remove sensitive names and paths, and describe the problem. Once you confirm, the app sends the displayed text and description to d2o.cn. Model files stay on your computer. The receipt ID in `反馈回执.txt` in the installation folder confirms delivery. This process does not create a GitHub issue.
+
+### Updates
+
+If you use 4.2.5 or earlier, install 4.2.5.1 manually in a new folder and launch it from there. Starting with 4.2.5.1, the app checks GitHub Releases when idle after startup. It verifies the signature and file integrity before installing a compatible main executable and restarting. You can also click **Check for updates** (检查更新).
+
+Use the full installer for runtime or workbench changes. The updater handles `.bin` and `latest.txt` automatically.
+
+### Source code and credits
+
+- [JCDtoSTL client source and build instructions](JCDtoSTL/) from Zehong Jewelry cover model processing, preview, workbench integration, updates and installation.
+- Thanks to [Vladimir](https://github.com/vvvlladimir), creator of [Encrust](https://github.com/vvvlladimir/Encrust). JCDtoSTL passes STL files to a separate Encrust process and embeds its workbench window.
+- [Download the modified Encrust 0.12.0 source and build instructions](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.1/Encrust-0.12.0-zh-source.zip). The bundled build includes Simplified Chinese translations, font fallback, numeric entry and changes to support height and printer connectivity. Encrust remains licensed under AGPL-3.0-only. The archive retains the original copyright and license notices.
