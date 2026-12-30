@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.IO;
-using System.Net;
+using System.Diagnostics;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -12,7 +12,7 @@ internal sealed class BugLogDialog:Form {
     readonly TextBox preview,note;
     readonly Button send;
     readonly Label status;
-    bool sending;
+    readonly TextBox steps;
     static string T(string zh,string en){return L10n.English?en:zh;}
 
     internal static string Report(string engine){
@@ -20,7 +20,7 @@ internal sealed class BugLogDialog:Form {
         string build=Convert.ToString(Microsoft.Win32.Registry.GetValue(
             @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion","CurrentBuildNumber","?"));
         report.AppendLine("JCDtoSTL "+OnlineUpdate.Current.ToString()+" | Windows build "+build+" | CLR "+Environment.Version);
-        report.AppendLine("JewelCAD: "+(JewelCadSettings.Valid(engine)?Path.GetFileName(engine):T("未选择或路径失效","Missing or invalid")));
+        report.AppendLine("JewelCAD: "+(JewelCadSettings.Valid(engine)?"configured":T("未选择或路径失效","Missing or invalid")));
         var errors=new StringBuilder();int count=0,bad=0;
         using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("runtime.sha256"))
         using(var reader=new StreamReader(stream)){
@@ -41,7 +41,7 @@ internal sealed class BugLogDialog:Form {
         if(bad>0)report.AppendLine(T("请核对完整安装包，异常文件最多显示 20 项。","Check the full package. First 20 issues shown.")).Append(errors);
         string path=Batch.DiagPath;
         if(!File.Exists(path))path=Path.Combine(Batch.Home,"布尔诊断日志.log");
-        if(!File.Exists(path))return report.AppendLine(T("尚无日志，仅提交自检结果。","No log. Diagnostics only.")).ToString();
+        if(!File.Exists(path))return report.AppendLine(T("尚无日志，仅显示自检结果。","No log. Diagnostics only.")).ToString();
         try{
             using(var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete)){
                 long start=Math.Max(0,file.Length-49152);file.Position=start;
@@ -62,69 +62,66 @@ internal sealed class BugLogDialog:Form {
         }catch(IOException){report.AppendLine(T("日志读取失败","Unable to read log"));}
         return report.ToString();
     }
-    internal static string Upload(string text){
-        var body=Encoding.UTF8.GetBytes(text);
-        if(body.Length>256*1024)throw new InvalidDataException();
-        var req=(HttpWebRequest)WebRequest.Create("https://www.d2o.cn/jcd/feedback/buglog");
-        req.AllowAutoRedirect=false;req.Method="POST";req.Timeout=20000;req.ReadWriteTimeout=20000;
-        req.ContentType="text/plain; charset=utf-8";req.ContentLength=body.Length;
-        using(var output=req.GetRequestStream())output.Write(body,0,body.Length);
-        using(var response=(HttpWebResponse)req.GetResponse())
-        using(var reader=new StreamReader(response.GetResponseStream())){
-            string id=reader.ReadLine();
-            if(response.StatusCode!=HttpStatusCode.Created||id==null||!Regex.IsMatch(id,@"^\d{8}-[a-f0-9]{12}$"))
-                throw new InvalidDataException();
-            return id;
+    const string Issues="https://github.com/fengjifeng/JCDtoSTL-Releases/issues";
+    internal static string Clean(string text){
+        text=Regex.Replace(text,@"(?im)(?:[a-z]:[\\/]|\\\\|/Users/|/home/)[^\r\n]*","[path]");
+        text=Regex.Replace(text,@"(?i)[^\r\n]*\.(jcd|stl|3mf)\b","[model]");
+        text=Regex.Replace(text,@"(?i)\b(?:gh[pousr]_|github_pat_)[\w]+|[\w.+-]+@[\w.-]+\.\w+|\b(?:\d{1,3}\.){3}\d{1,3}\b","[private]");
+        return text;
+    }
+    internal static string Draft(string description,string reproduce){
+        return "JCDtoSTL "+OnlineUpdate.Current+" | Windows build "+Convert.ToString(Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion","CurrentBuildNumber","?"))+
+            "\r\n\r\n"+T("实际与预期结果","Actual and expected results")+"\r\n"+Clean(description.Trim())+
+            "\r\n\r\n"+T("复现步骤","Steps to reproduce")+"\r\n"+Clean(reproduce.Trim());
+    }
+    internal static string Link(string body){
+        return Issues+"/new?title="+Uri.EscapeDataString("[Bug] JCDtoSTL "+OnlineUpdate.Current+" - ")+
+            "&body="+Uri.EscapeDataString(body);
+    }
+    void Open(string url){
+        try{Process.Start(new ProcessStartInfo(url){UseShellExecute=true});
+            status.Text=T("已打开 GitHub，请在网页上确认。","Review and submit on GitHub.");}
+        catch(Exception){status.Text=T("无法打开浏览器，请在 GitHub 搜索 fengjifeng/JCDtoSTL-Releases。","Open fengjifeng/JCDtoSTL-Releases on GitHub.");}
+    }
+    void Submit(){
+        if(string.IsNullOrWhiteSpace(note.Text)){note.Focus();status.Text=T("请填写问题描述。","Describe the problem first.");return;}
+        string body=Draft(note.Text,steps.Text),url=Link(body);
+        bool copy=url.Length>1800;
+        string prompt=copy?T("内容较长，将复制到剪贴板，请在 GitHub 粘贴并确认发布。","Long report. Copy to clipboard and paste on GitHub?"):
+            T("下列内容将通过网址传给 GitHub，可能保存在浏览器历史中。请在网页确认发布。","Send the following draft to GitHub in the URL? It may appear in browser history. Review before posting.");
+        using(var f=new Form{Text="GitHub Issues",ClientSize=new Size(570,390),StartPosition=FormStartPosition.CenterParent,Font=UI.Detail}){
+            f.Controls.Add(new Label{Text=prompt,Bounds=new Rectangle(15,12,540,62)});
+            f.Controls.Add(new TextBox{Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Text=body,Bounds=new Rectangle(15,76,540,248)});
+            f.Controls.Add(new Button{Text=T("返回修改","Back"),DialogResult=DialogResult.Cancel,Bounds=new Rectangle(260,336,120,38)});
+            f.Controls.Add(new Button{Text=T("继续到 GitHub","Open GitHub"),DialogResult=DialogResult.OK,Bounds=new Rectangle(390,336,165,38)});
+            if(f.ShowDialog(this)!=DialogResult.OK)return;
         }
+        if(copy)try{Clipboard.SetText(body);url=Link("");}catch(Exception){status.Text=T("复制失败，请缩短内容。","Clipboard unavailable. Shorten the report.");return;}
+        Open(url);
     }
     public BugLogDialog(string engine){
-        Text=T("提交日志","Send log");ClientSize=new Size(610,510);
+        Text=T("提交 Bug","Report bug");ClientSize=new Size(610,536);
         BackColor=Color.White;Font=UI.Detail;StartPosition=FormStartPosition.CenterParent;
         FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=MinimizeBox=false;ShowInTaskbar=false;
-        MainForm.Caption(this,T("已选中  buglog","Selected  buglog"),22,12,560,30,UI.Ink,UI.Heading);
-        MainForm.Caption(this,T("仅向 d2o.cn 提交下方文本和问题描述。可删改敏感信息，不上传模型。","Only the text and description below go to d2o.cn. Edit to remove private data."),22,44,570,28,UI.Secondary,UI.Detail);
-        preview=MainForm.Put(this,new TextBox{Multiline=true,ScrollBars=ScrollBars.Vertical,MaxLength=63000,ReadOnly=true,Text=T("正在校验运行库…","Checking files…")},24,79,562,212);
-        MainForm.Caption(this,T("问题描述（可选）","Description (optional)"),22,297,560,24,UI.Ink,UI.Detail);
-        note=MainForm.Put(this,new TextBox{Multiline=true,MaxLength=1500,ScrollBars=ScrollBars.Vertical},24,325,562,65);
-        status=MainForm.Caption(this,"",22,397,560,28,UI.Secondary,UI.Detail);
-        CancelButton=MainForm.Btn(this,T("关闭","Close"),334,448,100,delegate{Close();});
-        send=MainForm.Btn(this,T("确认上传","Send log"),446,448,140,async delegate{await Submit();},true);
-        send.Enabled=false;
-        FormClosing+=(s,e)=>{if(sending)e.Cancel=true;};
+        MainForm.Caption(this,"GitHub Issues",22,10,560,30,UI.Ink,UI.Heading);
+        MainForm.Caption(this,T("问题公开可见。请勿填写客户信息或上传模型。诊断日志仅在本机显示。","Issues are public. Omit private details and models. Logs stay local."),22,42,570,30,UI.Secondary,UI.Detail);
+        MainForm.Caption(this,T("问题描述和预期结果","Actual and expected results"),22,76,560,24,UI.Ink,UI.Detail);
+        note=MainForm.Put(this,new TextBox{Multiline=true,MaxLength=3000,ScrollBars=ScrollBars.Vertical},24,102,562,78);
+        MainForm.Caption(this,T("复现步骤","Steps to reproduce"),22,187,560,24,UI.Ink,UI.Detail);
+        steps=MainForm.Put(this,new TextBox{Multiline=true,MaxLength=3000,ScrollBars=ScrollBars.Vertical},24,214,562,65);
+        MainForm.Caption(this,T("本机诊断（不自动提交，可编辑后复制）","Local diagnostics (edit before copying, never sent automatically)"),22,286,570,28,UI.Ink,UI.Detail);
+        preview=MainForm.Put(this,new TextBox{Multiline=true,ScrollBars=ScrollBars.Vertical,Text=T("正在校验…","Checking…")},24,316,562,101);
+        status=MainForm.Caption(this,"",22,426,570,30,UI.Secondary,UI.Detail);
+        MainForm.Btn(this,T("历史问题","Issues"),20,465,119,delegate{Open(Issues);});
+        var clip=MainForm.Btn(this,T("复制诊断","Copy log"),145,465,119,delegate{
+            try{Clipboard.SetText(Clean(preview.Text));status.Text=T("已复制，请再次核对隐私信息。","Copied. Check for private details.");}
+            catch(Exception){status.Text=T("复制失败。","Copy failed.");}});
+        clip.Enabled=false;
+        MainForm.Btn(this,T("关闭","Close"),274,465,100,delegate{Close();});
+        send=MainForm.Btn(this,T("预览并提交","Review issue"),386,465,200,delegate{Submit();},true);
         Shown+=async delegate{
-            try{
-                var content=await Task.Run(()=>Report(engine));
-                if(IsDisposed)return;
-                preview.Text=content;preview.ReadOnly=false;send.Enabled=true;
-                status.Text=T("请核对内容，确认后才会发送。","Review before sending.");
-            }catch(Exception ex){if(!IsDisposed)status.Text=ex.Message;}
+            try{var result=await Task.Run(()=>Clean(Report(engine)));if(!IsDisposed){preview.Text=result;clip.Enabled=true;}}
+            catch(Exception){if(!IsDisposed)preview.Text=T("无法读取诊断。","Diagnostics unavailable.");}
         };
     }
-    async Task Submit(){
-        string text=preview.Text;
-        if(!text.StartsWith("JCDtoSTL ")){status.Text=T("请保留第一行的程序版本。","Keep the version line.");return;}
-        if(note.Text.Trim().Length>0)text+="\r\nDescription: "+note.Text.Trim();
-        if(MessageBox.Show(this,T("确认将预览文本和问题描述上传给泽弘珠宝？","Send the preview and description to Zehong?"),Text,MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
-        sending=true;send.Enabled=false;note.ReadOnly=preview.ReadOnly=true;
-        status.Text=T("正在上传…","Sending…");
-        try{
-            var receipt=await Task.Run(()=>Upload(text));
-            status.Text=T("已收到，反馈编号 ","Received. Reference ")+receipt;
-            status.ForeColor=Color.SeaGreen;
-            try {
-                var path=Path.Combine(Batch.Home,"反馈回执.txt");
-                File.AppendAllText(path,DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")+"  "+receipt+Environment.NewLine,Encoding.UTF8);
-                MessageBox.Show(this,T("服务器已接收，编号已保存在软件目录的反馈回执.txt。","Server received the report. Receipt saved in the program folder.")+Environment.NewLine+receipt,Text);
-            } catch(IOException) {MessageBox.Show(this,status.Text,Text);}
-              catch(UnauthorizedAccessException) {MessageBox.Show(this,status.Text,Text);}
-        }catch(Exception ex){
-            var web=ex as WebException;
-            using(var r=web==null?null:web.Response as HttpWebResponse){
-                status.Text=r!=null&&(int)r.StatusCode==429?T("提交次数过多，请稍后重试。","Too many requests. Try later."):
-                    T("未收到有效回执，请核对收件箱再重试。","No receipt. Verify inbox first.")+(r==null?"":" HTTP "+(int)r.StatusCode);
-            }
-            send.Enabled=true;note.ReadOnly=preview.ReadOnly=false;
-        }finally{sending=false;}
-    }
 }
-

@@ -12,8 +12,8 @@ using System.Linq;
 using System.Collections.Generic;
 [assembly:AssemblyTitle("JCDtoSTL 安装程序")]
 [assembly:AssemblyCompany("泽弘珠宝")]
-[assembly:AssemblyVersion("4.2.5.1")]
-[assembly:AssemblyFileVersion("4.2.5.1")]
+[assembly:AssemblyVersion("4.2.5.2")]
+[assembly:AssemblyFileVersion("4.2.5.2")]
 class Setup:Form{
  TextBox dest=new TextBox();
  Button pick=new Button(),run=new Button();
@@ -23,7 +23,7 @@ class Setup:Form{
  static string DefaultDir(){
   foreach(var d in DriveInfo.GetDrives().OrderByDescending(x=>x.Name=="F:\\"))
    if(d.DriveType==DriveType.Fixed&&d.IsReady&&d.Name!="C:\\"&&d.AvailableFreeSpace>400000000)
-    return Path.Combine(d.Name,"JCDtoSTL","Apps","4251");
+    return Path.Combine(d.Name,"JCDtoSTL","Apps","4252");
   return "";
  }
  public Setup(){
@@ -31,7 +31,7 @@ class Setup:Form{
   Font=new Font("Microsoft YaHei UI",10);BackColor=Color.White;Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   AutoScaleMode=AutoScaleMode.Dpi;ClientSize=new Size(588,336);StartPosition=FormStartPosition.CenterScreen;
   FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;
-  var title=new Label{Text="JCD → STL   4.2.5.1",Font=new Font(Font.FontFamily,19,FontStyle.Bold),ForeColor=Color.FromArgb(23,48,76)};
+  var title=new Label{Text="JCD → STL   4.2.5.2",Font=new Font(Font.FontFamily,19,FontStyle.Bold),ForeColor=Color.FromArgb(23,48,76)};
   title.SetBounds(26,22,525,45);
   var sub=new Label{Text="免费版    ·    Encrust 0.12 中文工作台    ·    自动更新"};
   sub.SetBounds(29,76,530,30);
@@ -39,7 +39,7 @@ class Setup:Form{
   path.SetBounds(29,123,534,27);
   dest.Text=DefaultDir();dest.SetBounds(32,156,424,32);
   pick.Text="浏览…";pick.SetBounds(465,153,90,32);
-  pick.Click+=delegate{using(var f=new FolderBrowserDialog()){f.Description="选择安装位置的上级目录";if(f.ShowDialog(this)==DialogResult.OK)dest.Text=Path.Combine(f.SelectedPath,"JCD4251");}};
+  pick.Click+=delegate{using(var f=new FolderBrowserDialog()){f.Description="选择安装位置的上级目录";if(f.ShowDialog(this)==DialogResult.OK)dest.Text=Path.Combine(f.SelectedPath,"JCD4252");}};
   note.Text="首次打开时如有提示，请选择本机的 JewelCAD 程序。";note.SetBounds(29,199,530,42);
   bar.SetBounds(32,242,523,7);
   run.Text="安装";run.BackColor=Color.FromArgb(230,99,27);run.ForeColor=Color.White;run.FlatStyle=FlatStyle.Flat;
@@ -92,4 +92,5 @@ class Setup:Form{
   Application.EnableVisualStyles();Application.Run(new Setup());return 0;
  }
 }
+
 

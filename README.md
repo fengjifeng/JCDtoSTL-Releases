@@ -1,10 +1,10 @@
 # JCDtoSTL · 珠宝模型转换与树脂切片
 
-**简体中文** · **[English guide](#english-guide)** · [Download for Windows x64](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.1/JCDtoSTL-4.2.5.1-Setup-x64.exe)
+**简体中文** · **[English guide](#english-guide)** · [Download for Windows x64](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.2/JCDtoSTL-4.2.5.2-Setup-x64.exe)
 
 将 JewelCAD 的 JCD 款式转成 STL，检查布尔结果，再把一件或多件模型送入 Encrust 排版、加支撑和切片。已有 STL 也可以直接导入。Windows x64 免费使用，无需内测码。
 
-**[下载 4.2.5.1 安装包](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.1/JCDtoSTL-4.2.5.1-Setup-x64.exe)** · [最新版本](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/latest) · [提交 Bug](https://github.com/fengjifeng/JCDtoSTL-Releases/issues/new?template=bug.yml) · [Encrust 原作者 Vladimir](https://github.com/vvvlladimir) · [切片软件原项目](https://github.com/vvvlladimir/Encrust)
+**[下载 4.2.5.2 安装包](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.2/JCDtoSTL-4.2.5.2-Setup-x64.exe)** · [最新版本](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/latest) · [提交 Bug](https://github.com/fengjifeng/JCDtoSTL-Releases/issues/new?template=bug.yml) · [Encrust 原作者 Vladimir](https://github.com/vvvlladimir) · [切片软件原项目](https://github.com/vvvlladimir/Encrust)
 
 ## 第一次使用
 
@@ -22,22 +22,21 @@
 
 ## 遇到问题怎么反馈
 
-| 入口 | 适合提交的内容 | 如何跟进 |
-| --- | --- | --- |
-| [GitHub 公开问题](https://github.com/fengjifeng/JCDtoSTL-Releases/issues/new?template=bug.yml) | 可复现的故障、脱敏截图、预期效果 | 在 [Issues](https://github.com/fengjifeng/JCDtoSTL-Releases/issues) 查看回复 |
-| 软件顶部「提交日志」 | 本机诊断信息和问题描述 | 确认上传后，在软件目录的「反馈回执.txt」查看编号 |
+1. 点击软件顶部「提交 Bug」，填写实际结果、预期结果和复现步骤。诊断日志只在本机显示，必要时可删改后手动复制。
+2. 点击「预览并提交」，核对将传给 GitHub 的版本信息和描述。短报告通过网址预填，可能留在浏览器历史中。长报告会提示复制到剪贴板，请在网页粘贴。
+3. 登录 GitHub，补充标题，确认无敏感信息后在网页提交。点击软件里的「历史问题」或打开 [Issues](https://github.com/fengjifeng/JCDtoSTL-Releases/issues) 查看回复。
 
-软件内的日志只会在你确认后发给 d2o.cn，内容包括预览文本和问题描述，不上传模型，也不会自动创建 GitHub Issue。请先删掉日志中的客户名、文件路径等敏感信息。回执代表服务器已收到，处理进度请另行跟进。
+4.2.5.1 用户请先升级再反馈，旧版日志功能不会创建 GitHub Issue。
 
 **GitHub 内容对所有人可见。** 请勿上传客户款式、原始 JCD/STL、未经处理的日志或联系方式。报告造型问题时，可附同一角度的脱敏对照图，并标出缺失或多出的部位。
 
 ## 升级
 
-4.2.5 及更早版本请先手动安装 4.2.5.1 到新目录，并从新目录启动。自 4.2.5.1 起，启动后空闲时会通过 GitHub Releases 检查兼容的主程序更新，校验签名和文件后自动安装并重启。也可点「检查更新」。更换运行库或工作台时请下载完整安装包。无需手动运行 .bin 或 latest.txt。
+4.2.5 及更早版本请先手动安装 4.2.5.2 到新目录，并从新目录启动。自 4.2.5.1 起，启动后空闲时会通过 GitHub Releases 检查兼容的主程序更新，校验签名和文件后自动安装并重启。也可点「检查更新」。更换运行库或工作台时请下载完整安装包。无需手动运行 .bin 或 latest.txt。
 
 ## 源码与致谢
 
-- [JCDtoSTL 4.2.5.1 客户端源码与构建说明](JCDtoSTL/) 由泽弘珠宝提供，包括模型处理、预览、工作台接入、更新客户端和安装程序。
+- [JCDtoSTL 4.2.5.2 客户端源码与构建说明](JCDtoSTL/) 由泽弘珠宝提供，包括模型处理、预览、工作台接入、更新客户端和安装程序。
 - 感谢 [Vladimir](https://github.com/vvvlladimir) 开发的 [Encrust](https://github.com/vvvlladimir/Encrust)。JCDtoSTL 将 STL 交给独立的 Encrust 程序处理，并把工作台窗口嵌入主界面。随附的 0.12.0 中文修改版调整了简体中文与字体、数值输入、支撑高度和打印连接等功能。
 - [下载 Encrust 0.12.0 中文修改版对应源码和构建说明](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.1/Encrust-0.12.0-zh-source.zip)。该组件沿用 AGPL-3.0-only，原作者版权和许可说明保留在压缩包内。
 
@@ -47,7 +46,7 @@
 
 JCDtoSTL converts JewelCAD designs into STL files for resin printing. Preview the results of Boolean operations, export the mesh, or send several pieces to Encrust for layout, support generation and slicing. You can also open existing STL files directly.
 
-**[Download 4.2.5.1 for Windows x64](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.1/JCDtoSTL-4.2.5.1-Setup-x64.exe)** · [Latest release](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/latest) · [Report a bug](https://github.com/fengjifeng/JCDtoSTL-Releases/issues/new?template=bug.yml) · [中文版](#第一次使用)
+**[Download 4.2.5.2 for Windows x64](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.2/JCDtoSTL-4.2.5.2-Setup-x64.exe)** · [Latest release](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/latest) · [Report a bug](https://github.com/fengjifeng/JCDtoSTL-Releases/issues/new?template=bug.yml) · [中文版](#第一次使用)
 
 Free to use. No beta code required.
 
@@ -68,11 +67,11 @@ Select your printer and resin profile, arrange the pieces, check the lift height
 ### Report a bug
 
 - **[Open a public GitHub issue](https://github.com/fengjifeng/JCDtoSTL-Releases/issues/new?template=bug.yml)** to track replies. Include your app and Windows versions, steps to reproduce, the actual result and what you expected. For geometry problems, compare screenshots taken from the same angle and mark the affected area. Remove customer details and keep original models, raw logs and contact information private.
-- **Send a diagnostic log** using 提交日志 at the top of the app. Review the text, remove sensitive names and paths, and describe the problem. Once you confirm, the app sends the displayed text and description to d2o.cn. Model files stay on your computer. The receipt ID in `反馈回执.txt` in the installation folder confirms delivery. This process does not create a GitHub issue.
+- **Report bug** (提交 Bug) in 4.2.5.2 opens a draft after you review the version, description and steps. Short drafts use a URL that may appear in browser history. Paste longer drafts from the clipboard when prompted. Sign in, complete the title and submit on GitHub. Diagnostics stay local unless you copy and share them. **Issues** (历史问题) shows public reports and replies. Upgrade from 4.2.5.1 before using this feature.
 
 ### Updates
 
-If you use 4.2.5 or earlier, install 4.2.5.1 manually in a new folder and launch it from there. Starting with 4.2.5.1, the app checks GitHub Releases when idle after startup. It verifies the signature and file integrity before installing a compatible main executable and restarting. You can also click **Check for updates** (检查更新).
+If you use 4.2.5 or earlier, install 4.2.5.2 manually in a new folder and launch it from there. Starting with 4.2.5.1, the app checks GitHub Releases when idle after startup. It verifies the signature and file integrity before installing a compatible main executable and restarting. You can also click **Check for updates** (检查更新).
 
 Use the full installer for runtime or workbench changes. The updater handles `.bin` and `latest.txt` automatically.
 
@@ -80,4 +79,4 @@ Use the full installer for runtime or workbench changes. The updater handles `.b
 
 - [JCDtoSTL client source and build instructions](JCDtoSTL/) from Zehong Jewelry cover model processing, preview, workbench integration, updates and installation.
 - Thanks to [Vladimir](https://github.com/vvvlladimir), creator of [Encrust](https://github.com/vvvlladimir/Encrust). JCDtoSTL passes STL files to a separate Encrust process and embeds its workbench window.
-- [Download the modified Encrust 0.12.0 source and build instructions](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.1/Encrust-0.12.0-zh-source.zip). The bundled build includes Simplified Chinese translations, font fallback, numeric entry and changes to support height and printer connectivity. Encrust remains licensed under AGPL-3.0-only. The archive retains the original copyright and license notices.
+- [Download the modified Encrust 0.12.0 source and build instructions](https://github.com/fengjifeng/JCDtoSTL-Releases/releases/download/v4.2.5.2/Encrust-0.12.0-zh-source.zip). The bundled build includes Simplified Chinese translations, font fallback, numeric entry and changes to support height and printer connectivity. Encrust remains licensed under AGPL-3.0-only. The archive retains the original copyright and license notices.

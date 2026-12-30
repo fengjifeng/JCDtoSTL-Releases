@@ -10,7 +10,7 @@ internal static class L10n {
     static bool Load(){try{return File.Exists(Setting)&&File.ReadAllText(Setting).Trim()=="en";}catch{return false;}}
     static readonly Dictionary<string,string> En=new Dictionary<string,string>{
         {"检查更新","Check updates"},{"有新版本","Update ready"},
-        {"提交日志","Send log"},
+        {"提交 Bug","Report bug"},
         {"转换程序 · 已选择","Converter selected"},{"转换程序 · 未选择","No converter selected"},
         {"转换程序 · 路径失效","Invalid converter path"},{"更改路径","Change path"},
         {"选择程序","Select app"},{"请选择 JewelCAD 启动程序","Select the JewelCAD executable"},
@@ -102,3 +102,4 @@ internal static class L10n {
         foreach(Control c in root.Controls)Tips(c,tips);
     }
 }
+

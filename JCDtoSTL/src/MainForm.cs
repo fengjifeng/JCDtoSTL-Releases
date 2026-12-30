@@ -81,7 +81,7 @@ internal sealed class MainForm : Form {
         title=Caption(top,"模型预览",235,9,400,34,Navy,new Font(Body.FontFamily,11,FontStyle.Bold),Wide);
         title.TextAlign=ContentAlignment.MiddleCenter;
         badge=Caption(top,"",235,41,400,23,Teal,Small,Wide);badge.TextAlign=ContentAlignment.MiddleCenter;
-        var feedback=Btn(top,"提交日志",638,18,100,delegate{
+        var feedback=Btn(top,"提交 Bug",638,18,100,delegate{
             using(var dialog=new BugLogDialog(engine))dialog.ShowDialog(this);
         },false,RightTop);
         feedback.Height=40;feedback.Font=Small;((ActionButton)feedback).Style=Kind.Link;
@@ -873,6 +873,7 @@ internal sealed class MainForm : Form {
         }finally{FinishWork();}
     }
 }
+
 
 
 
